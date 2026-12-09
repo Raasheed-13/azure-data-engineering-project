@@ -192,7 +192,7 @@ try :
 
                 print("Watermark updated:", new_watermark)
 
-
+                logging.info("Watermark advanced to %s",new_watermark)
         # 15. Display final target
 
         print("Final Delta table:")
@@ -204,7 +204,7 @@ try :
             .orderBy("emp_id")
             .show()
         )
-        logging.info("Watermark advanced to %s",new_watermark)
+        
 
     finally:
         spark.stop()

@@ -1,0 +1,29 @@
+2026-12-09 15:05:40,062 - INFO - Employee ETL pipeline started
+2026-12-09 15:05:57,245 - ERROR - Employee ETL pipeline failed
+Traceback (most recent call last):
+  File "/home/raasheed/Desktop/azure-data-engineering-project/incremental_etl.py", line 89, in <module>
+    incremental_df = spark.read.csv(
+                     ^^^^^^^^^^^^^^^
+  File "/home/raasheed/Desktop/azure-data-engineering-project/.venv/lib/python3.11/site-packages/pyspark/sql/readwriter.py", line 740, in csv
+    return self._df(self._jreader.csv(self._spark._sc._jvm.PythonUtils.toSeq(path)))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/raasheed/Desktop/azure-data-engineering-project/.venv/lib/python3.11/site-packages/py4j/java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "/home/raasheed/Desktop/azure-data-engineering-project/.venv/lib/python3.11/site-packages/pyspark/errors/exceptions/captured.py", line 185, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/home/raasheed/Desktop/azure-data-engineering-project/employees_incremental.csv.
+2026-12-09 15:05:57,280 - INFO - Closing down clientserver connection
+2026-12-09 15:07:24,972 - INFO - Employee ETL pipeline started
+2026-12-09 15:07:41,396 - INFO - No new records to process; Delta table and watermark unchanged
+2026-12-09 15:07:52,464 - ERROR - Employee ETL pipeline failed
+Traceback (most recent call last):
+  File "/home/raasheed/Desktop/azure-data-engineering-project/incremental_etl.py", line 207, in <module>
+    logging.info("Watermark advanced to %s",new_watermark)
+                                            ^^^^^^^^^^^^^
+NameError: name 'new_watermark' is not defined
+2026-12-09 15:07:52,466 - INFO - Closing down clientserver connection
+2026-12-09 15:08:06,016 - INFO - Employee ETL pipeline started
+2026-12-09 15:08:38,817 - INFO - Delta merge completed successfully
+2026-12-09 15:08:44,989 - INFO - Watermark advanced to 2026-12-10
+2026-12-09 15:08:45,316 - INFO - Closing down clientserver connection
