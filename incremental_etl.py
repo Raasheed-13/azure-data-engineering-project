@@ -110,6 +110,7 @@ try :
         if filtered_df.first() is None:
 
             print("No new records to process")
+            logging.info("No new records to process; Delta table and watermark unchanged")
 
         else:
 
@@ -191,7 +192,6 @@ try :
 
                 print("Watermark updated:", new_watermark)
 
-                logging.info("Watermark updated successfully")
 
         # 15. Display final target
 
@@ -204,6 +204,7 @@ try :
             .orderBy("emp_id")
             .show()
         )
+        logging.info("Watermark advanced to %s",new_watermark)
 
     finally:
         spark.stop()
