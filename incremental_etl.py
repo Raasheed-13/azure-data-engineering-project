@@ -93,4 +93,11 @@ if filtered_df is not None:
 
     new_watermark=dedup_df.agg(F.max("last_modified").alias("mm")).first()["mm"]
 
-    # print(new_watermark)cd 
+    # print(new_watermark)
+
+
+    if new_watermark is not None:
+        with open("watermark.txt","w") as f:
+            f.write(new_watermark.strftime("%Y-%m-%d"))
+else :
+    print("No new records to process")
