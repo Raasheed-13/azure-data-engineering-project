@@ -1,1 +1,13 @@
 .venv/
+__pycache__/
+*.__pycache__
+
+employee_delta/
+employee_data/
+
+watermark.txt
+watermark.tmp
+pipeline.log
+
+.env
+.vscode/
